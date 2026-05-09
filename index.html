@@ -1,119 +1,329 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>李世举</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #0b101a;
-            color: #e0e6f0;
-            line-height: 1.7;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        h1 {
-            font-size: 36px;
-            color: #58a6ff;
-            margin-bottom: 10px;
-        }
-        .title {
-            font-size: 20px;
-            color: #8b949e;
-            margin-bottom: 30px;
-        }
-        .section {
-            margin-bottom: 40px;
-        }
-        h2 {
-            font-size: 22px;
-            color: #c9d1d9;
-            border-left: 4px solid #58a6ff;
-            padding-left: 12px;
-            margin-bottom: 16px;
-        }
-        ul {
-            list-style: none;
-        }
-        li {
-            margin-bottom: 10px;
-            padding-left: 10px;
-        }
-        li::before {
-            content: "▸";
-            color: #58a6ff;
-            margin-right: 8px;
-        }
-        a {
-            color: #58a6ff;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .footer {
-            margin-top: 60px;
-            color: #6e7681;
-            font-size: 14px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李世举 - SLAM Algorithm Engineer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #040814;
+      --card: rgba(10, 20, 40, 0.85);
+      --text: #e0e6f0;
+      --muted: #8b949e;
+      --accent: #00d8ff;
+      --accent-light: rgba(0, 216, 255, 0.15);
+      --border: rgba(0, 216, 255, 0.2);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    #canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-size: 42px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-shadow: 0 0 12px rgba(0, 216, 255, 0.4);
+    }
+
+    .title {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .email {
+      font-size: 15px;
+      color: var(--text);
+      opacity: 0.8;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      border-color: rgba(0, 216, 255, 0.5);
+      box-shadow: 0 0 20px rgba(0, 216, 255, 0.12);
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 18px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 10px;
+      padding-left: 18px;
+      position: relative;
+      font-size: 15px;
+    }
+
+    li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .job {
+      margin-bottom: 20px;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .job-com {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: var(--accent-light);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 40px;
+    }
+  </style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>SLAM Algorithm Engineer</h1>
-        <div class="title">专注激光SLAM / 视觉SLAM / 机器人定位与建图</div>
+  <canvas id="canvas"></canvas>
 
-        <div class="section">
-            <h2>核心技能</h2>
-            <ul>
-                <li>激光SLAM：LOAM、LIO-SAM、FAST-LIO2、Faster-LIO、Lightning-LM</li>
-                <li>视觉SLAM：ORB-SLAM3、DSO、视觉-惯性紧耦合、特征/直接法</li>
-                <li>多传感器融合：LiDAR-IMU-GPS-RTK 融合、外参标定、时间同步</li>
-                <li>后端优化：g2o、Ceres、图优化、BA、滑动窗口优化</li>
-                <li>数学基础：李群李代数、四元数、旋转矩阵、卡尔曼滤波</li>
-                <li>工程能力：ROS/ROS2、C++、Python、PCL、Eigen、OpenCV、GPU 加速</li>
-            </ul>
-        </div>
+  <div class="container">
+    <header>
+      <h1>李世举</h1>
+      <div class="title">SLAM Algorithm Engineer | 13+ Years Experience</div>
+      <div class="email">li.shiju@163.com</div>
+    </header>
 
-        <div class="section">
-            <h2>项目经历</h2>
-            <ul>
-                <li>激光-惯性里程计系统开发与落地（机器人/自动驾驶场景）</li>
-                <li>大规模场景建图、回环检测、地图拼接与离线建图工具</li>
-                <li>点云预处理、去畸变、分割、配准、特征提取</li>
-                <li>SLAM 系统实时性优化、嵌入式部署、性能调优</li>
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2>常用工具</h2>
-            <ul>
-                <li>框架：ROS2 Humble、Ubuntu、CMake、VSCode、CLion</li>
-                <li>库：Eigen、PCL、OpenCV、Sophus、GTSAM、Ceres-Solver</li>
-                <li>数据集：KITTI、NuScenes、UrbanNav、自有传感器采集</li>
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2>联系方式</h2>
-            <ul>
-                <li>GitHub：<a href="https://github.com/lsjdk" target="_blank">github.com/lsjdk</a></li>
-                <li>邮箱：your@email.com（可自行修改）</li>
-            </ul>
-        </div>
-
-        <div class="footer">
-            © 2026 SLAM Algorithm Engineer | Built with GitHub Pages
-        </div>
+    <div class="card">
+      <h2>专业优势</h2>
+      <ul>
+        <li>13 年研发经验，深耕 SLAM、3D 感知、多传感器融合与工程化落地</li>
+        <li>精通视觉 SLAM、激光 SLAM、LiDAR-IMU 融合、VIO 与后端优化</li>
+        <li>具备点云处理、三维建模、BEV、标定、实时系统优化全栈能力</li>
+        <li>精通 C/C++、Python，熟悉 ROS、嵌入式部署与工程联调</li>
+        <li>主导交通、石化、安防等多场景 SLAM 与视觉算法落地</li>
+      </ul>
     </div>
+
+    <div class="card">
+      <h2>SLAM 核心技能</h2>
+      <ul>
+        <li>SLAM 框架：视觉 SLAM、激光 SLAM、LiDAR-IMU 融合、VIO、多传感器标定</li>
+        <li>3D 感知：点云配准、分割、去畸变、三维重建、BEV 空间建模</li>
+        <li>后端优化：图优化、BA、滑动窗口、因子图优化、状态估计</li>
+        <li>工程落地：实时性优化、ROS 开发、嵌入式部署、现场联调与验证</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>工作经历</h2>
+
+      <div class="job">
+        <div class="job-header">
+          <span>SLAM 算法工程师</span>
+          <span>2025.02 – 至今</span>
+        </div>
+        <div class="job-com">视缘（上海）交通科技有限公司</div>
+        <ul>
+          <li>负责交通场景三维建模与 SLAM 算法研发、方案设计与落地</li>
+          <li>基于视觉 SLAM 实现车辆动态外廓测量与高速超限检测</li>
+          <li>视觉+激光雷达融合优化，提升定位精度与系统实时性</li>
+          <li>多车道目标追踪与定位系统开发，输出结构化感知数据</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span>算法工程师</span>
+          <span>2020.05 – 2025.02</span>
+        </div>
+        <div class="job-com">北京迈奇创想科技有限公司</div>
+        <ul>
+          <li>负责计算机视觉、3D 感知、SLAM 算法研发与工程化</li>
+          <li>点云处理、行为识别、姿态估计、BEV 3D 检测算法开发</li>
+          <li>项目落地、跨部门协同与现场调试，保障交付质量</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>代表项目</h2>
+      <ul>
+        <li>多车道车辆追踪系统：基于 SLAM 实现高速精准定位与轨迹跟踪</li>
+        <li>车辆外廓三维测量：视觉 SLAM + 双相机建模，动态超限检测</li>
+        <li>石化场景 3D 智能监控：BEV、姿态估计、行为识别与实时预警</li>
+        <li>多传感器融合定位与建图：大规模场景三维重建与地图优化</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>技术栈</h2>
+      <div class="tags">
+        <span class="tag">C/C++</span>
+        <span class="tag">Python</span>
+        <span class="tag">视觉 SLAM</span>
+        <span class="tag">激光 SLAM</span>
+        <span class="tag">LiDAR-IMU 融合</span>
+        <span class="tag">多传感器标定</span>
+        <span class="tag">3D 点云</span>
+        <span class="tag">BEV</span>
+        <span class="tag">ROS</span>
+        <span class="tag">图优化</span>
+        <span class="tag">后端优化</span>
+        <span class="tag">三维建模</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>联系方式</h2>
+      <ul>
+        <li>邮箱：li.shiju@163.com</li>
+        <li>方向：SLAM 算法、3D 感知、多传感器融合、计算机视觉</li>
+      </ul>
+    </div>
+
+    <footer>© 2026 李世举 | SLAM Algorithm Engineer</footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+    let points = [];
+
+    class Point {
+      constructor() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.r = Math.random() * 1.5 + 0.5;
+        this.sx = (Math.random() - 0.5) * 0.3;
+        this.sy = (Math.random() - 0.5) * 0.3;
+        this.o = Math.random() * 0.4 + 0.1;
+      }
+      update() {
+        this.x += this.sx;
+        this.y += this.sy;
+        if (this.x < 0 || this.x > w) this.sx *= -1;
+        if (this.y < 0 || this.y > h) this.sy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0,216,255,${this.o})`;
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      points = [];
+      let num = Math.floor((w * h) / 15000);
+      for (let i = 0; i < num; i++) points.push(new Point());
+    }
+
+    function connect() {
+      for (let i = 0; i < points.length; i++) {
+        for (let j = i + 1; j < points.length; j++) {
+          let dx = points[i].x - points[j].x;
+          let dy = points[i].y - points[j].y;
+          let d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0,216,255,${0.12 * (1 - d / 120)})`;
+            ctx.lineWidth = 0.4;
+            ctx.moveTo(points[i].x, points[i].y);
+            ctx.lineTo(points[j].x, points[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function anim() {
+      ctx.clearRect(0, 0, w, h);
+      points.forEach(p => { p.update(); p.draw(); });
+      connect();
+      requestAnimationFrame(anim);
+    }
+
+    window.addEventListener('resize', () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      init();
+    });
+
+    init();
+    anim();
+  </script>
 </body>
 </html>
